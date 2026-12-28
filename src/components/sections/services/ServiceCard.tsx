@@ -21,12 +21,15 @@ interface ServiceCardProps {
 
 export function ServiceCard({ service }: ServiceCardProps) {
   const iconSrc = service.customIconUrl || SERVICE_ICON_MAP[service.icon];
+  const isCustomRasterIcon = Boolean(
+    service.customIconUrl && !/\.svg(\?|$)/i.test(service.customIconUrl),
+  );
   const hasGradient = !service.customIconUrl && GRADIENT_ICONS.has(service.icon);
 
   return (
     <article className="nanai-card nanai-service-card flex h-full flex-col items-center rounded-card px-6 lg:px-4 xl:px-6 py-7 text-center">
       <div className="flex h-24 shrink-0 items-center justify-center">
-        {service.customIconUrl ? (
+        {isCustomRasterIcon ? (
           <img
             src={iconSrc}
             alt=""

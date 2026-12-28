@@ -22,10 +22,11 @@ export const CONTENTFUL_SCHEMA = {
   service: {
     contentType: "masajes",
     fields: {
-      name: ["nombre"],
+      name: ["nombre", "titulo"],
       description: ["descripcion"],
       price: ["precio"],
       duration: ["duracion"],
+      durationMinutes: ["duracionEnMinutos"],
       icon: ["icono"],
     },
   },
@@ -39,12 +40,13 @@ export const CONTENTFUL_SCHEMA = {
   pack: {
     contentType: "packsMasajes",
     fields: {
-      name: ["nombre"],
+      name: ["nombre", "titulo"],
       description: ["descripcion"],
       price: ["precio"],
       duration: ["duracion"],
+      durationMinutes: ["duracionEnMinutos"],
       image: ["imagen"],
-      featured: ["destacada"],
+      featured: ["destacada", "destacado", "anchoCompleto"],
     },
   },
   product: {

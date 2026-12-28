@@ -112,11 +112,18 @@ describe("Adaptador de Contentful (modelo real de Nanai)", () => {
     ]);
   });
 
-  it("formatea duraciones numéricas en horas", () => {
+  it("formatea duraciones combinando horas y minutos", () => {
     expect(formatDuration(1)).toBe("1 hora");
     expect(formatDuration(2)).toBe("2 horas");
-    expect(formatDuration(0.5)).toBe("30 min");
-    expect(formatDuration(1.5)).toBe("1 h 30 min");
+    expect(formatDuration(0.5)).toBe("30 minutos");
+    expect(formatDuration(1.5)).toBe("1 hora y 30 minutos");
+    expect(formatDuration(undefined, 45)).toBe("45 minutos");
+    expect(formatDuration(undefined, 1)).toBe("1 minuto");
+    expect(formatDuration(undefined, 90)).toBe("90 minutos");
+    expect(formatDuration(1, 30)).toBe("1 hora y 30 minutos");
+    expect(formatDuration(1, 90)).toBe("2 horas y 30 minutos");
+    expect(formatDuration(1, 60)).toBe("2 horas");
+    expect(formatDuration(undefined, undefined)).toBe("");
     expect(formatDuration("90 min")).toBe("90 min");
   });
 

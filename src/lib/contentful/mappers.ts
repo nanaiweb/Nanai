@@ -35,22 +35,65 @@ function normalizeServiceIcon(raw: unknown): ServiceIconKey {
   return "relajante";
 }
 
-/**
- * Formatea el campo numérico `duracion` (expresado en horas) de Contentful.
- * También tolera strings ya formateados.
- */
-export function formatDuration(raw: unknown): string {
+function parsePositiveNumber(raw: unknown): number | null {
   if (typeof raw === "number") {
-    if (!Number.isFinite(raw) || raw <= 0) return "";
-    if (raw === 1) return "1 hora";
-    if (Number.isInteger(raw)) return `${raw} horas`;
-    const hours = Math.floor(raw);
-    const minutes = Math.round((raw - hours) * 60);
-    if (hours === 0) return `${minutes} min`;
-    if (minutes === 0) return hours === 1 ? "1 hora" : `${hours} horas`;
-    return `${hours} h ${minutes} min`;
+    return Number.isFinite(raw) && raw > 0 ? raw : null;
   }
-  return extractText(raw);
+  if (typeof raw === "string") {
+    const normalized = raw.trim().replace(",", ".");
+    if (!/^\d+(\.\d+)?$/.test(normalized)) return null;
+    const parsed = Number(normalized);
+    return Number.isFinite(parsed) && parsed > 0 ? parsed : null;
+  }
+  return null;
+}
+
+function formatMinutesLabel(minutes: number): string {
+  return minutes === 1 ? "1 minuto" : `${minutes} minutos`;
+}
+
+function formatHoursLabel(hours: number): string {
+  return hours === 1 ? "1 hora" : `${hours} horas`;
+}
+
+/**
+ * Formatea la duración combinando `duracion` (horas) y `duracionEnMinutos`.
+ * - Si vienen ambos, se suman (incluso si `duracionEnMinutos` es > 60).
+ * - Si viene solo horas, muestra horas (o horas y minutos si es fraccionario).
+ * - Si viene solo minutos, muestra minutos ("X minutos").
+ * - Si no viene ninguno, devuelve "".
+ */
+export function formatDuration(rawHours: unknown, rawMinutes?: unknown): string {
+  const hours = parsePositiveNumber(rawHours);
+  const minutes = parsePositiveNumber(rawMinutes);
+
+  // Ambos presentes: sumar todo en minutos y mostrar horas y/o minutos.
+  if (hours !== null && minutes !== null) {
+    const totalMinutes = Math.round(hours * 60) + Math.round(minutes);
+    const totalHours = Math.floor(totalMinutes / 60);
+    const remMinutes = totalMinutes % 60;
+    if (totalHours === 0) return formatMinutesLabel(remMinutes);
+    if (remMinutes === 0) return formatHoursLabel(totalHours);
+    return `${formatHoursLabel(totalHours)} y ${formatMinutesLabel(remMinutes)}`;
+  }
+
+  // Solo minutos.
+  if (minutes !== null) {
+    return formatMinutesLabel(Math.round(minutes));
+  }
+
+  // Solo horas (numérico o string numérico).
+  if (hours !== null) {
+    const totalMinutes = Math.round(hours * 60);
+    const totalHours = Math.floor(totalMinutes / 60);
+    const remMinutes = totalMinutes % 60;
+    if (totalHours === 0) return formatMinutesLabel(remMinutes);
+    if (remMinutes === 0) return formatHoursLabel(totalHours);
+    return `${formatHoursLabel(totalHours)} y ${formatMinutesLabel(remMinutes)}`;
+  }
+
+  // Respaldo si `duracion` es texto libre (ej. "90 min").
+  return extractText(rawHours);
 }
 
 /**
@@ -125,7 +168,10 @@ export function mapServices(items: RawEntry[]): MassageService[] {
       if (!name) return null;
 
       const price = Number(pickField(f, spec.price)) || 0;
-      const duration = formatDuration(pickField(f, spec.duration));
+      const duration = formatDuration(
+        pickField(f, spec.duration),
+        pickField(f, spec.durationMinutes),
+      );
       const { iconUrl, iconKey } = resolveIconEntry(pickField(f, spec.icon));
 
       return {
@@ -166,7 +212,10 @@ export function mapPacks(items: RawEntry[]): MassagePack[] {
         description: extractText(pickField(f, spec.description)),
         price,
         priceFormatted: formatCurrency(price),
-        duration: formatDuration(pickField(f, spec.duration)),
+        duration: formatDuration(
+          pickField(f, spec.duration),
+          pickField(f, spec.durationMinutes),
+        ),
         image: image || FALLBACK_SITE_DATA.packs[0].image,
         imageFull: imageFull || FALLBACK_SITE_DATA.packs[0].imageFull,
         imageAlt: name,
