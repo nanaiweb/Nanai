@@ -59,7 +59,6 @@ export function PacksSection({ title, subtitle, packs }: PacksSectionProps) {
             title={title}
             subtitle={subtitle}
             align="left"
-            className="max-w-4xl"
           />
 
           {/* Estrellas destellantes en desktop (#2050547672) y mobile */}
