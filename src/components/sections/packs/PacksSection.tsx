@@ -9,7 +9,7 @@ import { RevealOnScroll } from "@components/ui/RevealOnScroll";
 import { SectionHeading } from "@components/ui/SectionHeading";
 import { SparkleCluster } from "@components/ui/SparkleCluster";
 import { PackCard } from "./PackCard";
-import { getPackColSpanClass } from "./packsLayout";
+import { getPackColSpanClass, orderPacksForLayout } from "./packsLayout";
 
 interface PacksSectionProps {
   title: string;
@@ -20,9 +20,11 @@ interface PacksSectionProps {
 export function PacksSection({ title, subtitle, packs }: PacksSectionProps) {
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
+  const orderedPacks = useMemo(() => orderPacksForLayout(packs), [packs]);
+
   const lightboxItems: LightboxItem[] = useMemo(
     () =>
-      packs.map((pack) => ({
+      orderedPacks.map((pack) => ({
         id: pack.id,
         title: pack.name,
         description: pack.description,
@@ -31,7 +33,7 @@ export function PacksSection({ title, subtitle, packs }: PacksSectionProps) {
         image: pack.imageFull,
         imageAlt: pack.imageAlt,
       })),
-    [packs],
+    [orderedPacks],
   );
 
   return (
@@ -73,12 +75,12 @@ export function PacksSection({ title, subtitle, packs }: PacksSectionProps) {
         </RevealOnScroll>
 
         <div className="grid w-full grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 md:gap-8">
-          {packs.map((pack, index) => (
+          {orderedPacks.map((pack, index) => (
             <PackCard
               key={pack.id}
               pack={pack}
               onOpen={() => setLightboxIndex(index)}
-              className={getPackColSpanClass(index, packs.length)}
+              className={getPackColSpanClass(index, orderedPacks.length)}
             />
           ))}
         </div>

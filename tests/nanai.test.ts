@@ -8,7 +8,11 @@ import {
   wrapCarouselIndex,
 } from "../src/hooks/useCarousel";
 import { describe, expect, it } from "vitest";
-import { getPackColSpanClass } from "../src/components/sections/packs/packsLayout";
+import {
+  getPackColSpanClass,
+  orderPacksForLayout,
+} from "../src/components/sections/packs/packsLayout";
+import type { MassagePack } from "../src/data/types";
 import {
   buildTravelingWaveFrames,
   buildTravelingWaveValues,
@@ -60,6 +64,87 @@ describe("getPackColSpanClass (regla de grilla dinámica de Figma #2050538794)",
     expect(
       [0, 1, 2, 3, 4, 5].map((i) => getPackColSpanClass(i, 6)),
     ).toEqual(Array(6).fill("lg:col-span-1"));
+  });
+});
+
+describe("orderPacksForLayout (pack destacado en el slot más grande)", () => {
+  const makePack = (id: string, featured = false): MassagePack => ({
+    id,
+    name: `Pack ${id}`,
+    description: "",
+    price: 1000,
+    priceFormatted: "$1.000",
+    duration: "1 hora",
+    image: "/img.png",
+    imageFull: "/img.png",
+    imageAlt: `Pack ${id}`,
+    featured,
+  });
+
+  it("no reordena si hay 3 o menos packs", () => {
+    const packs = [makePack("1", true), makePack("2"), makePack("3")];
+    expect(orderPacksForLayout(packs).map((p) => p.id)).toEqual(["1", "2", "3"]);
+  });
+
+  it("no reordena si hay 6 packs (ninguno es más grande)", () => {
+    const packs = [
+      makePack("1", true),
+      makePack("2"),
+      makePack("3"),
+      makePack("4"),
+      makePack("5"),
+      makePack("6"),
+    ];
+    expect(orderPacksForLayout(packs).map((p) => p.id)).toEqual([
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+    ]);
+  });
+
+  it("con más de 3 packs y un destacado, lo mueve al último lugar (lg:col-span-2)", () => {
+    const packs = [
+      makePack("1"),
+      makePack("2", true),
+      makePack("3"),
+      makePack("4"),
+    ];
+    expect(orderPacksForLayout(packs).map((p) => p.id)).toEqual([
+      "1",
+      "3",
+      "4",
+      "2",
+    ]);
+  });
+
+  it("si hay más de un destacado, mueve solo el primero al último lugar", () => {
+    const packs = [
+      makePack("1", true),
+      makePack("2"),
+      makePack("3", true),
+      makePack("4"),
+      makePack("5"),
+    ];
+    expect(orderPacksForLayout(packs).map((p) => p.id)).toEqual([
+      "2",
+      "3",
+      "4",
+      "5",
+      "1",
+    ]);
+  });
+
+  it("si no hay ninguno destacado, mantiene el orden original", () => {
+    const packs = [makePack("1"), makePack("2"), makePack("3"), makePack("4")];
+    expect(orderPacksForLayout(packs).map((p) => p.id)).toEqual([
+      "1",
+      "2",
+      "3",
+      "4",
+    ]);
   });
 });
 
