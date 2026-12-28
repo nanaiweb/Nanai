@@ -237,10 +237,9 @@ body {
 .nanai-nav-popover {
   position: fixed;
   inset: auto;
-  inset-block-start: 4.25rem;
+  margin: 0;
+  inset-block-start: 4rem;
   inset-inline-end: 1rem;
-  inset-block-start: anchor(var(--nanai-menu-anchor) bottom);
-  margin-block-start: 0.5rem;
   max-block-size: calc(100dvh - 5rem);
   max-inline-size: calc(100dvw - 2rem);
   overflow: auto;
@@ -248,10 +247,9 @@ body {
 
 @media (min-width: 48rem) {
   .nanai-nav-popover {
-    inset-block-start: 4.125rem;
-    inset-block-start: anchor(var(--nanai-menu-anchor) bottom);
-    margin-block-start: 1.625rem;
-    max-block-size: calc(100dvh - 6.75rem);
+    inset-block-start: 5.5rem;
+    inset-inline-end: 2.75rem;
+    max-block-size: calc(100dvh - 6.5rem);
   }
 }
 

@@ -34,7 +34,7 @@ export function SectionHeading({
       </h2>
       {subtitle ? (
         <div
-          className={`font-sans text-sm md:text-[1.375rem] font-light md:font-normal tracking-[0.015em] leading-relaxed ${titleToneClass}`}
+          className={`font-sans text-sm md:text-[1.375rem] font-regular md:font-normal tracking-[0.015em] leading-relaxed ${titleToneClass}`}
         >
           {subtitle}
         </div>

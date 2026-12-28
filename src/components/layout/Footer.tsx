@@ -28,7 +28,7 @@ export function Footer({ contact }: FooterProps) {
             <h3 className="font-sans text-sm md:text-2xl font-medium tracking-[0.014em]">
               Contactos
             </h3>
-            <div className="flex flex-col items-center gap-3 md:gap-5 font-sans text-xs md:text-xl font-light tracking-[0.014em]">
+            <div className="flex flex-col items-center gap-3 md:gap-5 font-sans text-xs md:text-xl font-regular tracking-[0.014em]">
               <a
                 href={contact.whatsappUrl}
                 target="_blank"
@@ -63,7 +63,7 @@ export function Footer({ contact }: FooterProps) {
             <h3 className="font-sans text-sm md:text-2xl font-medium tracking-[0.014em]">
               Redes Sociales
             </h3>
-            <div className="flex flex-row md:flex-col items-center justify-center gap-4 md:gap-5 font-sans text-xs md:text-xl font-light tracking-[0.014em]">
+            <div className="flex flex-row md:flex-col items-center justify-center gap-4 md:gap-5 font-sans text-xs md:text-xl font-regular tracking-[0.014em]">
               {contact.socialLinks.map((social) => (
                 <a
                   key={social.platform}
@@ -84,7 +84,7 @@ export function Footer({ contact }: FooterProps) {
           </div>
         </div>
 
-        <p className="font-sans text-xs font-light tracking-[0.014em] text-ink-inverse/80">
+        <p className="font-sans text-xs font-regular tracking-[0.014em] text-ink-inverse/80">
           © {currentYear} Nanai · Terapia Manual
         </p>
       </div>

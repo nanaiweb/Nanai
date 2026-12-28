@@ -40,9 +40,8 @@ export function ServiceCard({ service }: ServiceCardProps) {
         ) : (
           <div
             aria-hidden="true"
-            className={`nanai-service-icon size-20 md:size-24 shrink-0${
-              hasGradient ? " nanai-service-icon--gradient" : ""
-            }`}
+            className={`nanai-service-icon size-20 md:size-24 shrink-0${hasGradient ? " nanai-service-icon--gradient" : ""
+              }`}
             style={{
               WebkitMaskImage: `url("${iconSrc}")`,
               maskImage: `url("${iconSrc}")`,
@@ -55,7 +54,7 @@ export function ServiceCard({ service }: ServiceCardProps) {
         <h3 className="font-sans text-base md:text-xl font-medium tracking-[0.014em]">
           {service.name}
         </h3>
-        <p className="font-sans text-sm md:text-base font-light leading-relaxed tracking-[0.014em] opacity-90">
+        <p className="font-sans text-sm md:text-base font-regular leading-relaxed tracking-[0.014em] opacity-90">
           {service.description}
         </p>
         <DurationPriceRow

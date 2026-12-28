@@ -31,7 +31,6 @@ export function Navbar({
   const rawId = useId();
   const safeId = rawId.replace(/[^a-zA-Z0-9_-]/g, "");
   const menuId = `nanai-nav-menu-${safeId}`;
-  const anchorName = `--nanai-menu-${safeId}`;
   const popoverRef = useRef<HTMLDivElement>(null);
 
   const handleLinkClick = () => {
@@ -66,7 +65,6 @@ export function Navbar({
           popoverTarget={menuId}
           aria-label="Abrir menú de navegación"
           aria-controls={menuId}
-          style={{ anchorName } as React.CSSProperties}
           className="nanai-control inline-flex size-11 md:size-13 items-center justify-center rounded-xl text-ink-inverse hover:bg-white/10 active:bg-white/15 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-nanai-mint-300 cursor-pointer"
         >
           <MenuIcon className="size-6 md:size-9" />
@@ -77,7 +75,6 @@ export function Navbar({
           ref={popoverRef}
           popover="auto"
           aria-label="Navegación principal"
-          style={{ "--nanai-menu-anchor": anchorName } as React.CSSProperties}
           className="nanai-nav-popover w-60 rounded-card border border-nanai-white-50/15 bg-surface-brand/95 p-2 text-ink-inverse shadow-xl backdrop-blur-md"
         >
           <ul className="flex flex-col gap-1">

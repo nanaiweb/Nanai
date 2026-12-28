@@ -60,13 +60,13 @@ export function BookingBannerSection({
             </h2>
 
             {description ? (
-              <p className="hidden md:block font-sans text-lg lg:text-[1.375rem] font-light italic tracking-[0.015em] leading-relaxed text-ink-inverse">
+              <p className="hidden md:block font-sans text-lg lg:text-[1.375rem] font-regular tracking-[0.015em] leading-relaxed text-ink-inverse">
                 {description}
               </p>
             ) : null}
 
             {benefits.length > 0 ? (
-              <ul className="hidden md:flex flex-col gap-2 list-disc pl-7 font-sans text-lg lg:text-[1.375rem] font-light italic tracking-[0.013em] text-ink-inverse">
+              <ul className="hidden md:flex flex-col gap-2 list-disc pl-7 font-sans text-lg lg:text-[1.375rem] font-regular tracking-[0.013em] text-ink-inverse">
                 {benefits.map((item, idx) => (
                   <li key={idx}>{item}</li>
                 ))}
