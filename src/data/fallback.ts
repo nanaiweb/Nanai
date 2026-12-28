@@ -240,7 +240,7 @@ export const FALLBACK_SITE_DATA: SiteData = {
     },
     {
       id: "rev-2",
-      author: "Camila Fernández",
+      author: "Anonimo",
       source: "Google",
       rating: 5,
       comment:
