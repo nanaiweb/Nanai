@@ -1,0 +1,21 @@
+---
+import { Button, DecorativeDivider } from "@components/index";
+import Layout from "@layouts/Layout.astro";
+---
+
+<Layout title="Página no encontrada | Nanai · Terapia Manual" noindex>
+  <main class="flex min-h-svh flex-col items-center justify-center bg-surface-hero px-4 py-16 text-center">
+    <DecorativeDivider variant="loto-menta" className="mb-8" />
+    <h1 class="font-heading text-3xl md:text-5xl text-ink-brand">
+      Página no encontrada
+    </h1>
+    <p class="mt-4 max-w-md font-sans text-base md:text-lg text-ink-secondary">
+      La sección que buscás no está disponible, pero podés volver al inicio para conocer nuestros masajes y packs.
+    </p>
+    <div class="mt-8">
+      <Button href="/" variant="primary">
+        Volver al inicio
+      </Button>
+    </div>
+  </main>
+</Layout>

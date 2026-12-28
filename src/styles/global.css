@@ -1,0 +1,436 @@
+@import "tailwindcss";
+
+@theme {
+  /* ========================================================================
+   * 1. PALETA BASE NANAI (Variables de marca extraídas de Figma)
+   * ======================================================================== */
+  --color-nanai-violet-900: #3E3541; /* Color/VioletaOscuro */
+  --color-nanai-violet-700: #554071; /* Color/Violeta */
+  --color-nanai-violet-600: #675B82; /* Color/Letra y cards secundarias */
+  --color-nanai-lilac-400: #AE9BD5;  /* Color/Lila (blobs orgánicos) */
+  --color-nanai-lilac-300: #D0BADD;  /* Color/LilaClaro (reseñas desktop) */
+  --color-nanai-chalk-100: #E9DEEE;  /* Color/BlancoTiza (atmósfera Hero) */
+  --color-nanai-cream-100: #EFE7DA;  /* Color/Crema (escenario principal) */
+  --color-nanai-white-50: #F7F4FA;   /* Color/Blanco (cards claras y tinta clara) */
+
+  /* Acentos Botánicos y Funcionales */
+  --color-nanai-mint-300: #AECACA;
+  --color-nanai-mint-400: #91B5B5;   /* Color/Menta (CTA principal y acentos) */
+  --color-nanai-mint-500: #769D9D;   /* Hover CTA */
+  --color-nanai-mint-600: #5D8383;   /* Active / Focus CTA */
+  --color-nanai-gold-400: #D8A167;   /* Color/Beige (estrellas de reseñas) */
+  --color-nanai-whatsapp: #25D366;
+  --color-nanai-whatsapp-hover: #1EBE5D;
+
+  /* ========================================================================
+   * 2. TOKENS SEMÁNTICOS ESCALABLES (Usados por componentes)
+   * ======================================================================== */
+  --color-surface-hero: var(--color-nanai-chalk-100);
+  --color-surface-warm: var(--color-nanai-cream-100);
+  --color-surface-brand: var(--color-nanai-violet-700);
+  --color-surface-muted-violet: var(--color-nanai-violet-600);
+  --color-surface-reviews-desktop: var(--color-nanai-lilac-300);
+  --color-surface-card-light: var(--color-nanai-white-50);
+  --color-surface-card-dark: var(--color-nanai-violet-700);
+  --color-surface-card-violet: var(--color-nanai-violet-600);
+
+  --color-ink-primary: var(--color-nanai-violet-900);
+  --color-ink-secondary: var(--color-nanai-violet-600);
+  --color-ink-brand: var(--color-nanai-violet-700);
+  --color-ink-inverse: var(--color-nanai-white-50);
+  --color-ink-inverse-warm: var(--color-nanai-cream-100);
+
+  --color-border-brand: var(--color-nanai-violet-700);
+  --color-border-subtle: var(--color-nanai-lilac-300);
+
+  /* ========================================================================
+   * 3. TIPOGRAFÍAS, RADIOS Y ELEVACIÓN
+   * ======================================================================== */
+  --font-heading: "DM Serif Display", Georgia, serif;
+  --font-card-title: "Lustria", Georgia, serif;
+  --font-cta: "Montaga", Georgia, serif;
+  --font-sans: "Montserrat", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --radius-card: 1.375rem; /* 22px */
+  --radius-pill: 6.25rem;  /* 100px */
+
+  --shadow-card: 0 4px 12px 0 rgb(62 53 65 / 0.16);
+  --shadow-card-hover: 0 12px 26px -6px rgb(62 53 65 / 0.28);
+  --shadow-fab: 0 4px 14px 0 rgb(0 0 0 / 0.24);
+}
+
+/* ==========================================================================
+ * SCROLL SUAVE, OVERFLOW HORIZONTAL, SCROLLBAR Y TRACKS DE CARRUSEL
+ * ========================================================================== */
+html,
+body {
+  overflow-x: clip;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--color-nanai-lilac-400);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--color-nanai-violet-900);
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+::-webkit-scrollbar-button {
+  display: none;
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-nanai-violet-700) transparent;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+.nanai-carousel-track {
+  scroll-snap-type: x proximity;
+  overscroll-behavior-x: contain;
+  touch-action: pan-x pan-y;
+  scrollbar-width: none;
+}
+
+.nanai-carousel-track::-webkit-scrollbar {
+  display: none;
+}
+
+/* ==========================================================================
+ * ANIMACIONES ORGÁNICAS (Blobs, Destellos y Aparición)
+ * ========================================================================== */
+.nanai-blob-path-static {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nanai-blob-path-animated {
+    display: none;
+  }
+
+  .nanai-blob-path-static {
+    display: inline;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes nanai-blob-wave {
+    0%, 100% {
+      transform: translate3d(0, 0, 0) scale(1, 1);
+    }
+    25% {
+      transform: translate3d(4px, -4px, 0) scale(1.01, 0.99);
+    }
+    50% {
+      transform: translate3d(-2px, -5px, 0) scale(0.995, 1.01);
+    }
+    75% {
+      transform: translate3d(-4px, 3px, 0) scale(1.008, 0.992);
+    }
+  }
+
+  .nanai-blob-wave {
+    animation: nanai-blob-wave 16s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  .nanai-blob-wave-slow {
+    animation: nanai-blob-wave 22s ease-in-out infinite reverse;
+    will-change: transform;
+  }
+
+  @keyframes nanai-twinkle {
+    0%, 100% {
+      opacity: 0.25;
+      transform: scale(0.82);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1.08);
+    }
+  }
+
+  .nanai-twinkle {
+    animation: nanai-twinkle 3.4s ease-in-out infinite;
+    animation-delay: var(--twinkle-delay, 0ms);
+  }
+
+  @keyframes nanai-whatsapp-pulse {
+    0% {
+      transform: scale(1);
+      opacity: 0.55;
+    }
+    28% {
+      transform: scale(1.65);
+      opacity: 0;
+    }
+    100% {
+      transform: scale(1.65);
+      opacity: 0;
+    }
+  }
+
+  .nanai-whatsapp-pulse {
+    animation: nanai-whatsapp-pulse 5s cubic-bezier(0, 0, 0.2, 1) infinite;
+  }
+}
+
+/* Reveal suave en scroll */
+.nanai-reveal {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .nanai-reveal {
+    transition:
+      opacity 700ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+
+  .nanai-reveal[data-reveal-state="pending"][data-reveal="up"] {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+  }
+
+  .nanai-reveal[data-reveal-state="pending"][data-reveal="down"] {
+    opacity: 0;
+    transform: translate3d(0, -22px, 0);
+  }
+
+  .nanai-reveal[data-reveal-state="pending"][data-reveal="left"] {
+    opacity: 0;
+    transform: translate3d(24px, 0, 0);
+  }
+
+  .nanai-reveal[data-reveal-state="pending"][data-reveal="right"] {
+    opacity: 0;
+    transform: translate3d(-24px, 0, 0);
+  }
+}
+
+/* ==========================================================================
+ * POPOVER NATIVO DE NAVBAR Y DIALOG LIGHTBOX
+ * ========================================================================== */
+.nanai-nav-popover {
+  position: fixed;
+  inset: auto;
+  inset-block-start: 4.25rem;
+  inset-inline-end: 1rem;
+  inset-block-start: anchor(var(--nanai-menu-anchor) bottom);
+  margin-block-start: 0.5rem;
+  max-block-size: calc(100dvh - 5rem);
+  max-inline-size: calc(100dvw - 2rem);
+  overflow: auto;
+}
+
+@media (min-width: 48rem) {
+  .nanai-nav-popover {
+    inset-block-start: 4.125rem;
+    inset-block-start: anchor(var(--nanai-menu-anchor) bottom);
+    margin-block-start: 1.625rem;
+    max-block-size: calc(100dvh - 6.75rem);
+  }
+}
+
+.nanai-nav-popover[popover]:not(:is(:popover-open, .\:popover-open)) {
+  display: none;
+}
+
+.nanai-nav-popover[popover]:is(:popover-open, .\:popover-open) {
+  display: block;
+  opacity: 1;
+  translate: 0 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .nanai-nav-popover[popover] {
+    opacity: 0;
+    translate: 0 -0.35rem;
+    transition: opacity 160ms ease, translate 160ms ease, display 160ms ease, overlay 160ms ease;
+    transition-behavior: allow-discrete;
+  }
+
+  .nanai-nav-popover[popover]:is(:popover-open, .\:popover-open) {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  @starting-style {
+    .nanai-nav-popover[popover]:is(:popover-open, .\:popover-open) {
+      opacity: 0;
+      translate: 0 -0.35rem;
+    }
+  }
+}
+
+.nanai-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+.nanai-dialog {
+  opacity: 0;
+  transition-property: opacity, scale, display, overlay;
+  transition-duration: 220ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  transition-behavior: allow-discrete;
+}
+
+.nanai-dialog[open] {
+  opacity: 1;
+  scale: 1;
+
+  @starting-style {
+    opacity: 0;
+    scale: 0.96;
+  }
+}
+
+.nanai-dialog::backdrop {
+  background-color: rgb(62 53 65 / 0);
+  backdrop-filter: blur(4px);
+  transition-property: background-color, display, overlay;
+  transition-duration: 220ms;
+  transition-behavior: allow-discrete;
+}
+
+.nanai-dialog[open]::backdrop {
+  background-color: rgb(62 53 65 / 0.78);
+
+  @starting-style {
+    background-color: rgb(62 53 65 / 0);
+  }
+}
+
+/* ==========================================================================
+ * TARJETAS DE SERVICIO INTERCALADAS (violeta / light en tablero según columnas)
+ * ========================================================================== */
+.nanai-service-card {
+  background-color: var(--service-card-bg, var(--color-surface-card-light));
+  color: var(--service-card-fg, var(--color-ink-primary));
+  box-shadow: var(--shadow-card);
+}
+
+.nanai-service-icon {
+  background-color: var(--service-icon-color, var(--color-surface-card-dark));
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}
+
+.nanai-service-icon--gradient {
+  background-image: var(
+    --service-icon-gradient,
+    linear-gradient(180deg, #D2C5ED 0%, #AE9BD5 47.6%, #5B516F 100%)
+  );
+}
+
+.nanai-service-custom-icon {
+  filter: var(--service-custom-icon-filter, none);
+  opacity: var(--service-custom-icon-opacity, 1);
+}
+
+/* Mobile (1 columna): violeta, light, violeta, light... */
+.nanai-services-grid > :nth-child(odd) {
+  --service-card-bg: var(--color-surface-card-dark);
+  --service-card-fg: var(--color-ink-inverse-warm);
+  --service-icon-color: var(--color-surface-card-light);
+  --service-icon-gradient: linear-gradient(180deg, #F7F4FA 0%, #E9DEEE 50%, #D2C5ED 100%);
+  --service-custom-icon-filter: brightness(0) invert(1);
+  --service-custom-icon-opacity: 0.95;
+}
+
+.nanai-services-grid > :nth-child(even) {
+  --service-card-bg: var(--color-surface-card-light);
+  --service-card-fg: var(--color-ink-primary);
+  --service-icon-color: var(--color-surface-card-dark);
+  --service-icon-gradient: linear-gradient(180deg, #D2C5ED 0%, #AE9BD5 47.6%, #5B516F 100%);
+  --service-custom-icon-filter: none;
+  --service-custom-icon-opacity: 1;
+}
+
+/* Tablet / desktop (2 columnas): tablero 2xN (fila 1: V L / fila 2: L V...) */
+@media (min-width: 48rem) {
+  .nanai-services-grid > :nth-child(4n + 1),
+  .nanai-services-grid > :nth-child(4n + 4) {
+    --service-card-bg: var(--color-surface-card-dark);
+    --service-card-fg: var(--color-ink-inverse-warm);
+    --service-icon-color: var(--color-surface-card-light);
+    --service-icon-gradient: linear-gradient(180deg, #F7F4FA 0%, #E9DEEE 50%, #D2C5ED 100%);
+    --service-custom-icon-filter: brightness(0) invert(1);
+    --service-custom-icon-opacity: 0.95;
+  }
+
+  .nanai-services-grid > :nth-child(4n + 2),
+  .nanai-services-grid > :nth-child(4n + 3) {
+    --service-card-bg: var(--color-surface-card-light);
+    --service-card-fg: var(--color-ink-primary);
+    --service-icon-color: var(--color-surface-card-dark);
+    --service-icon-gradient: linear-gradient(180deg, #D2C5ED 0%, #AE9BD5 47.6%, #5B516F 100%);
+    --service-custom-icon-filter: none;
+    --service-custom-icon-opacity: 1;
+  }
+}
+
+/* Desktop ancho (4 columnas): tablero 4xN (fila 1: V L V L / fila 2: L V L V...) */
+@media (min-width: 96rem) {
+  .nanai-services-grid > :nth-child(8n + 1),
+  .nanai-services-grid > :nth-child(8n + 3),
+  .nanai-services-grid > :nth-child(8n + 6),
+  .nanai-services-grid > :nth-child(8n + 8) {
+    --service-card-bg: var(--color-surface-card-dark);
+    --service-card-fg: var(--color-ink-inverse-warm);
+    --service-icon-color: var(--color-surface-card-light);
+    --service-icon-gradient: linear-gradient(180deg, #F7F4FA 0%, #E9DEEE 50%, #D2C5ED 100%);
+    --service-custom-icon-filter: brightness(0) invert(1);
+    --service-custom-icon-opacity: 0.95;
+  }
+
+  .nanai-services-grid > :nth-child(8n + 2),
+  .nanai-services-grid > :nth-child(8n + 4),
+  .nanai-services-grid > :nth-child(8n + 5),
+  .nanai-services-grid > :nth-child(8n + 7) {
+    --service-card-bg: var(--color-surface-card-light);
+    --service-card-fg: var(--color-ink-primary);
+    --service-icon-color: var(--color-surface-card-dark);
+    --service-icon-gradient: linear-gradient(180deg, #D2C5ED 0%, #AE9BD5 47.6%, #5B516F 100%);
+    --service-custom-icon-filter: none;
+    --service-custom-icon-opacity: 1;
+  }
+}
+
+/* Soporte de alto contraste */
+@media (forced-colors: active) {
+  .nanai-control {
+    border: 1px solid ButtonText;
+  }
+
+  .nanai-card {
+    border: 1px solid CanvasText;
+  }
+}

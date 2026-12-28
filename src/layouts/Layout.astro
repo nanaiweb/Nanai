@@ -1,0 +1,109 @@
+---
+import "@styles/global.css";
+import { serializeJsonLd, SITE_META } from "@data/seo";
+
+interface Props {
+  title?: string;
+  description?: string;
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown>;
+}
+
+const {
+  title = SITE_META.defaultTitle,
+  description = SITE_META.defaultDescription,
+  noindex = false,
+  jsonLd,
+} = Astro.props;
+
+const canonicalUrl =
+  Astro.site && !noindex
+    ? new URL(Astro.url.pathname, Astro.site).href
+    : undefined;
+---
+
+<!doctype html>
+<html lang={SITE_META.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta
+      name="robots"
+      content={noindex ? "noindex, follow" : "index, follow, max-image-preview:large"}
+    />
+    <meta name="theme-color" content={SITE_META.themeColor} />
+    {canonicalUrl ? <link rel="canonical" href={canonicalUrl} /> : null}
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="dns-prefetch" href="https://images.ctfassets.net" />
+
+    <!-- Google Fonts: DM Serif Display, Lustria, Montaga & Montserrat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Lustria&family=Montaga&family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap"
+    />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE_META.brandName} />
+    <meta property="og:locale" content={SITE_META.locale} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {canonicalUrl ? <meta property="og:url" content={canonicalUrl} /> : null}
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
+    {
+      jsonLd ? (
+        <script
+          type="application/ld+json"
+          is:inline
+          set:html={serializeJsonLd(jsonLd)}
+        />
+      ) : null
+    }
+  </head>
+  <body class="min-h-svh bg-surface-warm text-ink-primary font-sans antialiased">
+    <a
+      href="#contenido-principal"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-lg focus:bg-surface-brand focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-ink-inverse focus:outline-2 focus:outline-nanai-mint-300"
+    >
+      Saltar al contenido principal
+    </a>
+    <slot />
+    <script is:inline>
+      (() => {
+        if (
+          window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+          !("IntersectionObserver" in window)
+        ) {
+          return;
+        }
+        const nodes = document.querySelectorAll("[data-reveal]");
+        if (!nodes.length) return;
+        const observer = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                entry.target.dataset.revealState = "visible";
+                observer.unobserve(entry.target);
+              }
+            }
+          },
+          { threshold: 0.08, rootMargin: "0px 0px -30px 0px" },
+        );
+        for (const el of nodes) {
+          if (el.getBoundingClientRect().top >= window.innerHeight) {
+            el.dataset.revealState = "pending";
+            observer.observe(el);
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>

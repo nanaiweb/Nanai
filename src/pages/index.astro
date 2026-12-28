@@ -1,0 +1,80 @@
+---
+import {
+  AboutSection,
+  BookingBannerSection,
+  Footer,
+  HeroAboutAtmosphere,
+  HeroSection,
+  Navbar,
+  PacksSection,
+  ProductsSection,
+  ReviewsSection,
+  ServicesSection,
+  WhatsAppFab,
+} from "@components/index";
+import { buildSiteJsonLd, loadSiteData, SITE_META } from "@data/index";
+import Layout from "@layouts/Layout.astro";
+
+const siteData = await loadSiteData();
+const jsonLd = buildSiteJsonLd(Astro.site, siteData);
+---
+
+<Layout
+  title={SITE_META.defaultTitle}
+  description={SITE_META.defaultDescription}
+  jsonLd={jsonLd}
+>
+  <Navbar client:load />
+
+  <main id="contenido-principal">
+    <HeroAboutAtmosphere>
+      <HeroSection
+        description={siteData.config.heroDescription}
+        bookingUrl={siteData.config.bookingUrl}
+      />
+      <AboutSection
+        title={siteData.config.aboutTitle}
+        bio={siteData.config.aboutBio}
+        photo={siteData.config.aboutPhoto}
+        photoAlt={siteData.config.aboutPhotoAlt}
+      />
+    </HeroAboutAtmosphere>
+
+    <ServicesSection
+      title={siteData.config.servicesTitle}
+      subtitle={siteData.config.servicesSubtitle}
+      services={siteData.services}
+    />
+
+    <PacksSection
+      client:visible={{ rootMargin: "200px" }}
+      title={siteData.config.packsTitle}
+      subtitle={siteData.config.packsSubtitle}
+      packs={siteData.packs}
+    />
+
+    <ProductsSection
+      client:visible={{ rootMargin: "200px" }}
+      title={siteData.config.productsTitle}
+      subtitle={siteData.config.productsSubtitle}
+      products={siteData.products}
+    />
+
+    <BookingBannerSection
+      title={siteData.config.bookingTitle}
+      description={siteData.config.bookingDescription}
+      benefits={siteData.config.bookingBenefits}
+      image={siteData.config.bookingImage}
+      imageAlt={siteData.config.bookingImageAlt}
+      bookingUrl={siteData.config.bookingUrl}
+    />
+
+    <ReviewsSection
+      title={siteData.config.reviewsTitle}
+      reviews={siteData.reviews}
+    />
+  </main>
+
+  <Footer contact={siteData.contact} />
+  <WhatsAppFab href={siteData.contact.whatsappUrl} />
+</Layout>
